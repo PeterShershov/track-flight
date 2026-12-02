@@ -1,20 +1,20 @@
 // Everything on the screen except the map. `render` lays it all out.
 
-import { box, hjoin, mix, P, paint, pill, rightAlign, vlen, type Rgb } from "./ansi.ts";
+import { box, hjoin, mix, P, paint, pill, type Rgb, rightAlign, vlen } from "./ansi.ts";
 import {
+  type Airport,
   deltaMinutes,
   deltaText,
+  type Flight,
   inAir,
   KM_PER_NM,
+  type Position,
   phase,
   position,
   progress,
-  type Airport,
-  type Flight,
-  type Position,
 } from "./flight.ts";
 import { oceanName, sunElevation, sunState } from "./geo.ts";
-import { ARROWS, compassIndex, COMPASS, renderMap } from "./map.ts";
+import { ARROWS, COMPASS, compassIndex, renderMap } from "./map.ts";
 import { clock, dayLabel, fmtDur, fmtInt, zoneAbbr, zoneParts } from "./time.ts";
 
 /** What the screen needs to know about the app. */

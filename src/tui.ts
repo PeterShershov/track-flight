@@ -1,7 +1,7 @@
 // Full-screen terminal mode: keys, resizing and redrawing.
 
-import type { App } from "./app.ts";
 import { clip, RESET, vlen } from "./ansi.ts";
+import type { App } from "./app.ts";
 import { render } from "./panels.ts";
 
 const ESC = String.fromCharCode(27);

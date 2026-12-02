@@ -87,8 +87,8 @@ Keys: `q` quit · `r` refresh.
 ## Hacking
 
 ```bash
-npm install     # dev tools only: TypeScript, ESLint, Prettier
-npm test        # typecheck, lint, prettier, then the tests
+npm install     # dev tools only: TypeScript, Biome
+npm test        # typecheck, lint + format check, then the tests
 ```
 
 ## Good to know

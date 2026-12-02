@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import http2 from "node:http2";
 import { afterEach, mock, test } from "node:test";
 import { gzipSync } from "node:zlib";
-import { fetchPage, firstFlight, httpGet, HttpError, pickLink, resolveIdent, reverseGeocode } from "./flightaware.ts";
 import { page } from "./fixture.ts";
+import { fetchPage, firstFlight, HttpError, httpGet, pickLink, resolveIdent, reverseGeocode } from "./flightaware.ts";
 import { fakeFa, fakeFetch, html } from "./test-helpers.ts";
 
 afterEach(() => mock.restoreAll());

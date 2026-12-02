@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!tsconfig.json", "!land.json", "!**/*.md"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "plugins": ["./biome-plugins/no-only-tests.grit"],
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "complexity": {
+        "noArguments": "error",
+        "useLiteralKeys": "off"
+      },
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noObjectConstructor": "error",
+        "useRegexpExec": "error"
+      },
+      "style": {
+        "noNonNullAssertion": "error",
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": { "deniedGlobals": { "reportError": "Do not use reportError." } }
+        },
+        "noRestrictedImports": { "level": "error", "options": { "paths": { "mocha": "Use node:test instead." } } },
+        "useArrayLiterals": "error",
+        "useConsistentMemberAccessibility": { "level": "error", "options": { "accessibility": "noPublic" } },
+        "useImportType": "error",
+        "useTemplate": "off"
+      },
+      "suspicious": {
+        "noConsole": "error",
+        "noDoubleEquals": "error",
+        "noFocusedTests": "off",
+        "noTsIgnore": "error",
+        "noUnusedExpressions": "error"
+      }
+    }
+  }
+}

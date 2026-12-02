@@ -1,8 +1,8 @@
 // The app: it keeps the latest flight and checks FlightAware on a timer.
 
 import { readFile } from "node:fs/promises";
+import { type Flight, inAir, parseFlight, position } from "./flight.ts";
 import { fetchPage, firstFlight, HttpError, pickLink, resolveIdent, reverseGeocode } from "./flightaware.ts";
-import { inAir, parseFlight, position, type Flight } from "./flight.ts";
 import { oceanName, overLand } from "./geo.ts";
 import type { Snapshot } from "./panels.ts";
 

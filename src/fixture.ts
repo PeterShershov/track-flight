@@ -2,8 +2,8 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { type Flight, parseFlight } from "./flight.ts";
 import { firstFlight } from "./flightaware.ts";
-import { parseFlight, type Flight } from "./flight.ts";
 
 export const page: unknown = JSON.parse(readFileSync(join(import.meta.dirname, "fixtures", "ua125.json"), "utf8"));
 
