@@ -1,6 +1,6 @@
 {
   "name": "track-my-flight",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A live, full-screen flight tracker for your terminal",
   "license": "MIT",
   "repository": {
@@ -20,21 +20,16 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && cp land.json dist/",
     "prepare": "npm run build",
-    "pretest": "npm run typecheck && npm run lint && npm run prettier:check",
+    "pretest": "npm run typecheck && npm run lint",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint",
-    "prettier:check": "prettier --check .",
+    "lint": "biome check",
+    "format": "biome check --write",
     "start": "node flight-tui.ts",
     "test": "node --test \"src/**/*.test.ts\""
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
+    "@biomejs/biome": "2.6.9",
     "@types/node": "24",
-    "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-no-only-tests": "^3.4.0",
-    "prettier": "^3.9.10",
-    "typescript": "~6.0.2",
-    "typescript-eslint": "^8.71.2"
+    "typescript": "~7.0.2"
   }
 }

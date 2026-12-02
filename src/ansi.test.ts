@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { box, clip, fit, hjoin, mix, paint, P, rightAlign, vlen } from "./ansi.ts";
+import { box, clip, fit, hjoin, mix, P, paint, rightAlign, vlen } from "./ansi.ts";
 
 test("vlen ignores color codes", () => {
   assert.equal(vlen(paint("hello", P.acc, true)), 5);

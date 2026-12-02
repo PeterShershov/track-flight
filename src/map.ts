@@ -1,7 +1,7 @@
 // The route map. Each terminal cell is a braille character, so one cell holds 2 x 4 dots.
 
 import { fg, mix, P, paint, RESET, type Rgb } from "./ansi.ts";
-import { inAir, type Flight, type Position } from "./flight.ts";
+import { type Flight, inAir, type Position } from "./flight.ts";
 import { gcPoints, land, sunElevation, sunState } from "./geo.ts";
 
 type Pt = readonly [number, number];
@@ -233,9 +233,9 @@ export function renderMap(fl: Flight, pos: Position, w: number, h: number, now: 
     const cx = Math.floor(x / 2);
     const cy = Math.floor(y / 4);
     const right = cx + 6 < w;
-    [...(right ? `● ${a.code}` : `${a.code} ●`)].forEach((ch, i) =>
-      put((right ? cx : cx - 4) + i, cy, ch === " " ? " " : paint(ch, color, true)),
-    );
+    [...(right ? `● ${a.code}` : `${a.code} ●`)].forEach((ch, i) => {
+      put((right ? cx : cx - 4) + i, cy, ch === " " ? " " : paint(ch, color, true));
+    });
   }
   if (inAir(fl)) {
     const [x, y] = view.xy(pos.lon, pos.lat);

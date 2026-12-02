@@ -1,0 +1,11 @@
+language js
+
+`$fn.only($args)` where {
+  $fn <: or {
+    `test`,
+    `it`,
+    `describe`,
+    `suite`
+  },
+  register_diagnostic(span=$fn, message="Remove `.only` from the test so the whole suite runs.", severity="error")
+}
